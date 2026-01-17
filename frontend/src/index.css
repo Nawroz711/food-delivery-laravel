@@ -9,3 +9,12 @@
     border-color: var(--color-gray-200, currentColor);
   }
 }
+
+
+.text-primary {
+  color: #ff1717;
+}
+
+.bg-primary {
+  background-color: #ff1717;
+}
