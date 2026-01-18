@@ -1,25 +1,35 @@
-import { Routes, Route } from 'react-router-dom'
-import Home from './pages/Home/Home'
-import Menu from './pages/Home/Menu'
-import Category from './pages/Home/Category'
-import Branches from './pages/Home/Branches'
-import Login from './pages/Auth/Login'
-import Navbar from './components/Navbar'
-import Signup from './pages/Auth/Signup'
+import { Routes, Route } from "react-router-dom"
+import { Toaster } from "sonner"
+
+import Navbar from "./components/Navbar"
+
+// pages
+import Home from "./pages/Home/Home"
+import Menu from "./pages/Home/Menu"
+import Category from "./pages/Home/Category"
+import Branches from "./pages/Home/Branches"
+import Login from "./pages/Auth/Login"
+import Signup from "./pages/Auth/Signup"
 
 export default function App() {
+  return (
+    <>
+      {/* 🔔 Sonner (GLOBAL) */}
+      <Toaster position="top-right" richColors />
 
-  return <div className="text-center mt-4 text-2xl font-semibold">
-    <Navbar />
-    <Routes>
-      {/* homepage routes */}
-      <Route path="/" element={<Home />}>Home</Route>
-      <Route path="/menu" element={<Menu />}>Menu</Route>
-      <Route path="/category" element={<Category />}>Category</Route>
-      <Route path="/branches" element={<Branches />}>Branches</Route>
-      {/* auth page routes */}
-      <Route path="/login" element={<Login />}>Login</Route>
-      <Route path="/signup" element={<Signup />}>Signup</Route>
-    </Routes>
-  </div>
+      <Navbar />
+
+      <div className="text-center mt-4 text-2xl font-semibold">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/category" element={<Category />} />
+          <Route path="/branches" element={<Branches />} />
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Routes>
+      </div>
+    </>
+  )
 }
