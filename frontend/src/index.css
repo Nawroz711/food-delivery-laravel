@@ -18,3 +18,12 @@
 .bg-primary {
   background-color: #ff1717;
 }
+
+::placeholder {
+  font-size: 17px;
+  font-weight: normal;
+}
+
+button {
+  font-size: 20px;
+}

@@ -23,10 +23,10 @@ export default function Login() {
 
       // Save token
       localStorage.setItem('ACCESS_TOKEN', data.token)
-
+      
       toast.success('Login successful 🎉')
 
-      navigate('/') // redirect after login
+      navigate('/auth/dashboard') // redirect after login
     } catch (err) {
       if (err.response?.status === 422) {
         setErrors(err.response.data.errors)
